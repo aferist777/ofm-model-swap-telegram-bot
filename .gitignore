@@ -1,0 +1,15 @@
+node_modules/
+.env
+bot.env
+
+# папки программы и проверок — только в корне (src/bot — код, его не трогать)
+/vendor/
+/cache/
+/tmp/
+/data/
+/logs/
+/backup/
+/dist/
+/bots/
+/bot/
+*.log

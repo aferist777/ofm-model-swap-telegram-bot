@@ -1,0 +1,59 @@
+{
+  "name": "reel-swap-bot",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Self-hosted Telegram bot for AI character swap in Instagram Reels: your AI character replaces the person in a reel (Seedance via kie.ai). Character library, outfits, photo studio, image-to-video, 1080p.",
+  "keywords": [
+    "telegram-bot",
+    "ai-video",
+    "character-swap",
+    "instagram-reels",
+    "seedance",
+    "kie-ai",
+    "ai-influencer",
+    "ofm",
+    "image-to-video",
+    "self-hosted"
+  ],
+  "license": "MIT",
+  "homepage": "https://github.com/aferist777/ofm-model-swap-telegram-bot",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aferist777/ofm-model-swap-telegram-bot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aferist777/ofm-model-swap-telegram-bot/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node --env-file=.env src/bot/index.js",
+    "dev": "node --env-file=.env --watch src/bot/index.js",
+    "check": "node --env-file=.env scripts/free/check.js",
+    "check-views": "node --env-file=.env scripts/free/check-views.js",
+    "flow-check": "node --env-file=.env scripts/free/flow-check.js",
+    "group-refresh": "node --env-file=.env scripts/free/group-refresh.js",
+    "prepare-reel": "node --env-file=.env scripts/free/prepare.js",
+    "fetch-yt-dlp": "node tools/fetch-yt-dlp.js",
+    "setup-check": "node --env-file=.env scripts/free/setup-check.js",
+    "standalone-check": "node --env-file=.env scripts/free/standalone-check.js",
+    "build": "node scripts/build/build.js",
+    "exe-check": "node scripts/build/exe-check.js",
+    "bot": "node scripts/run.js",
+    "export": "node scripts/build/export.js",
+    "release": "node scripts/build/release.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@grammyjs/runner": "2.0.3",
+    "ffmpeg-static": "^5.3.0",
+    "ffprobe-static": "^3.1.0",
+    "grammy": "^1.48.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "postject": "^1.0.0-alpha.6"
+  }
+}
