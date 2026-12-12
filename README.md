@@ -10,7 +10,7 @@ keeping the original motion, timing and facial expressions. Built for AI influen
 library, outfits, a photo studio and image-to-video in one Telegram group with Topics.
 
 **It runs on your computer or server and belongs only to you.** No third-party service in between: you create your own
-bot in @BotFather, generations are paid from your own [kie.ai](https://kie.ai) balance, keys stay in `bot.env` next to
+bot in [`@BotFather`](https://t.me/BotFather), generations are paid from your own [kie.ai](https://kie.ai) balance, keys stay in `bot.env` next to
 the program.
 
 **[Installation](#installation)** · [Features](#features) · [Troubleshooting](#troubleshooting) ·
@@ -44,7 +44,7 @@ as a service.
 
 ### Step 1. Create your Telegram bot
 
-1. Open [@BotFather](https://t.me/BotFather) in Telegram and send `/newbot`.
+1. Open [`@BotFather`](https://t.me/BotFather) in Telegram and send `/newbot`.
 2. Enter any name, then a username that ends in `bot` (for example `my_reels_bot`).
 3. BotFather replies with a token like `123456789:AAH…`. Keep it — the program asks for it once.
 
@@ -138,7 +138,7 @@ copy the `data` folder and `bot.env` into `~/reels-bot`, then start the service.
 |---|---|
 | “Windows protected your PC” | **More info** → **Run anyway**. |
 | The window closes right away | Open `cmd` in the program folder and run `reels-bot.exe` — the error stays on screen. |
-| “Telegram did not accept the token” | Copy the current token from @BotFather (`/mybots` → your bot → API Token) and run `reels-bot --token`. |
+| “Telegram did not accept the token” | Copy the current token from [`@BotFather`](https://t.me/BotFather) (`/mybots` → your bot → API Token) and run `reels-bot --token`. |
 | “Conflict: terminated by other getUpdates request” in the log | The same bot runs twice (e.g. on a PC and a server). Keep one. |
 | The bot ignores you in the private chat | Someone else tapped Start first. Close the program, delete the `OWNER_ID=…` line in `bot.env`, start again and tap Start right away. |
 | The bot does nothing in the group | Topics are on, the bot is an admin with rights to manage topics and pin messages, you don't post anonymously. |
@@ -180,7 +180,7 @@ Telegram-бот для вашей группы с темами. Присылае
 видеостудия (анимация образа), 1080p, скачивание рилсов, постов и каруселей Instagram.
 
 **Бот работает у вас и принадлежит только вам.** Вы запускаете программу на своём компьютере с Windows или на сервере
-с Linux, создаёте своего бота в @BotFather — и всё: никаких чужих серверов и аккаунтов. Генерации оплачиваются с вашего
+с Linux, создаёте своего бота в [`@BotFather`](https://t.me/BotFather) — и всё: никаких чужих серверов и аккаунтов. Генерации оплачиваются с вашего
 счёта kie.ai, ключи хранятся только у вас (файл `bot.env` рядом с программой).
 
 ### Что нужно
@@ -195,7 +195,7 @@ Telegram-бот для вашей группы с темами. Присылае
 
 ### Шаг 1. Свой бот в Telegram
 
-1. Откройте [@BotFather](https://t.me/BotFather) и отправьте `/newbot`.
+1. Откройте [`@BotFather`](https://t.me/BotFather) и отправьте `/newbot`.
 2. Имя — любое, ник — латиницей с `bot` на конце (например `my_reels_bot`).
 3. BotFather пришлёт токен вида `123456789:AAH…`. Сохраните его — программа спросит его один раз.
 
@@ -288,7 +288,7 @@ ChatGPT или Claude — она проведёт по установке и о�
 |---|---|
 | «Windows защитила компьютер» | «Подробнее» → «Выполнить в любом случае». |
 | Окно программы сразу закрывается | Откройте `cmd` в папке программы и запустите `reels-bot.exe` — текст ошибки останется на экране. |
-| «Telegram не принял токен» | Возьмите актуальный токен в @BotFather (`/mybots` → бот → API Token) и запустите `reels-bot --token`. |
+| «Telegram не принял токен» | Возьмите актуальный токен в [`@BotFather`](https://t.me/BotFather) (`/mybots` → бот → API Token) и запустите `reels-bot --token`. |
 | В журнале «Conflict: terminated by other getUpdates request» | Один и тот же бот запущен дважды (например, на компьютере и на сервере). Оставьте один. |
 | Бот не отвечает в личном чате | «Старт» первым нажал кто-то другой. Закройте программу, удалите строку `OWNER_ID=…` в `bot.env`, запустите снова и сразу нажмите «Старт». |
 | Бот не реагирует в группе | «Темы» включены, бот — администратор с правами на темы и закрепление, вы пишете не анонимно. |
