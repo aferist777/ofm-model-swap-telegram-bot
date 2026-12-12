@@ -3,6 +3,7 @@
 // Перед выпуском: поднять version в package.json → npm run build → npm run exe-check → залить код (npm run export).
 //   npm run release            — выпустить
 //   npm run release -- --dry   — только показать, что будет выпущено
+//   npm run release -- --edit  — обновить описание уже выпущенной версии
 // Release on GitHub: uploads dist/ archives to the repo from package.json "homepage" with tag v<version> (needs gh).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -26,16 +27,20 @@ const notes = [
   `- **Linux** — \`reels-bot-${ver}-linux-x64.tar.gz\`: see \`README.txt\` inside the archive.`,
   '- Open your bot in Telegram and tap **Start** — you become the owner. Add the bot as an admin to a group with Topics — it sets itself up and asks for a kie.ai key.',
   '- `AI-SETUP.md` inside the archive is a step-by-step guide for an AI assistant that helps with installation.',
+  `- Full guide (Windows, Linux server, updating, troubleshooting): https://github.com/${repo}#installation`,
   '',
   '### Установка',
   `- **Windows** — \`reels-bot-${ver}-win-x64.zip\`: распакуйте, запустите \`reels-bot.exe\`, вставьте токен бота из @BotFather.`,
   `- **Linux** — \`reels-bot-${ver}-linux-x64.tar.gz\`: инструкция — \`README.txt\` внутри архива.`,
   '- Откройте своего бота в Telegram и нажмите «Старт» — вы хозяин. Добавьте бота админом в группу с темами — он развернётся сам и попросит ключ kie.ai.',
   '- `AI-SETUP.md` внутри архива — пошаговая инструкция для нейросети, которая поможет с установкой.',
+  `- Подробно (Windows, сервер с Linux, обновление, ошибки): https://github.com/${repo}#русский`,
 ].join('\n');
 
 const args = ['release', 'create', `v${ver}`, ...assets, '--repo', repo, '--title', `v${ver} — self-hosted AI character swap bot for Telegram`, '--notes', notes];
 console.log(`[release] ${repo} · v${ver}\n${assets.map((f) => `  ${path.basename(f)} · ${(fs.statSync(f).size / 1048576).toFixed(1)} МБ`).join('\n')}`);
 if (process.argv.includes('--dry')) process.exit(0);
+// --edit — только обновить название и описание уже выпущенной версии (архивы не трогает).
+if (process.argv.includes('--edit')) { execFileSync('gh', ['release', 'edit', `v${ver}`, '--repo', repo, '--title', args[args.indexOf('--title') + 1], '--notes', notes], { stdio: 'inherit' }); process.exit(0); }
 execFileSync('gh', args, { stdio: 'inherit' });
 console.log(`[release] готово: https://github.com/${repo}/releases/tag/v${ver}`);
